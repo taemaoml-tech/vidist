@@ -1,6 +1,7 @@
 import { Bookmark, LayoutGrid, LogOut, MessageCircle, Moon, Plus, Sun } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../../api';
+import { publicAsset } from '../../api/client';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useSocket } from '../../contexts/SocketContext';
@@ -174,8 +175,12 @@ export function FeedPanel() {
 
       <div className={`ig-main ${chatOpen ? 'hidden md:flex' : 'flex'}`}>
         <header className="ig-header">
-          <div className="ig-header-inner justify-end">
-            <div className="flex shrink-0 items-center gap-1">
+          <div className="ig-header-inner">
+            <div className="flex min-w-0 items-center gap-2 md:hidden">
+              <img src={publicAsset('logo.png')} alt="Vidist" className="h-9 w-9 shrink-0 rounded-[10px] object-cover" draggable={false} />
+              <span className="truncate text-lg font-bold tracking-tight">Vidist</span>
+            </div>
+            <div className="ml-auto flex shrink-0 items-center gap-1">
               <button type="button" className="ig-action md:hidden" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Світла тема' : 'Темна тема'} title={theme === 'dark' ? 'Світла тема' : 'Темна тема'}>
                 {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
               </button>

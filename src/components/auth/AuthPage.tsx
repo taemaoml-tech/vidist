@@ -5,7 +5,7 @@ import { api } from '../../api';
 import { SESSION_NOTICE_KEY, useAuth } from '../../contexts/AuthContext';
 import { errorMessage } from '../../utils/format';
 import { consumeGoogleRedirect, signInWithGoogle } from '../../utils/firebase';
-import { Logo, Mark } from '../common/Logo';
+import { Mark } from '../common/Logo';
 import { Spinner } from '../common/Spinner';
 
 type Step = 'form' | 'verify';
@@ -104,9 +104,8 @@ export function AuthPage() {
       <div className="relative mx-auto flex min-h-full max-w-lg items-center justify-center p-5 sm:p-8">
         <div className="w-full rounded-[32px] border border-ios-separator/10 bg-ios-glass/80 p-6 shadow-soft backdrop-blur-2xl sm:p-8">
           <div className="mb-7 text-center">
-            <div className="mx-auto mb-4"><Mark size={56} className="rounded-[18px] shadow-glow" /></div>
-            <Logo compact size={0} />
-            <h1 className="text-[28px] font-bold tracking-tight">Vidist</h1>
+            <div className="mx-auto mb-4 flex justify-center"><Mark size={72} className="rounded-[22px] shadow-soft" /></div>
+            <h1 className="mt-1 text-[28px] font-bold tracking-tight">Vidist</h1>
             <p className="mt-2 text-sm leading-6 text-ios-secondary">
               {step === 'form' ? 'Увійдіть або створіть акаунт за email' : `Ми надіслали код на ${email.trim()}`}
             </p>
